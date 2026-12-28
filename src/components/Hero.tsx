@@ -177,6 +177,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
               <img
                 src="/images/hero-assistant.jpg"
                 alt="Smiling OwnDuty personal assistant accompanying a senior Indian woman at home"
+                width={1152}
+                height={864}
+                fetchPriority="high"
+                decoding="async"
                 className="aspect-[4/3] w-full object-cover object-top"
               />
               <div

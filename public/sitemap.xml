@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://www.ownduty.com/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/hero-assistant.jpg</image:loc>
+      <image:title>OwnDuty Personal Assistant Helping Senior Citizen</image:title>
+      <image:caption>Trusted, ID-verified OwnDuty personal assistant accompanying a senior woman at home.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-hospital.jpg</image:loc>
+      <image:title>OwnDuty OPD Consultation and Hospital Visit Companion</image:title>
+      <image:caption>Dedicated OwnDuty attendant escorting a senior patient inside a modern hospital OPD corridor.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-grocery.jpg</image:loc>
+      <image:title>OwnDuty Daily Grocery Shopping and Home Errand Helper</image:title>
+      <image:caption>OwnDuty personal assistant delivering fresh hand-picked groceries at home with original receipts.</image:caption>
+    </image:image>
+  </url>
+</urlset>

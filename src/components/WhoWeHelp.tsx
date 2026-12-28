@@ -66,6 +66,8 @@ export const WhoWeHelp: React.FC = () => {
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${idx}`}
+                    id={`faq-btn-${idx}`}
                     className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-display text-[15px] font-bold text-[#0B1F44] sm:text-base"
                   >
                     <span>{faq.q}</span>
@@ -75,11 +77,15 @@ export const WhoWeHelp: React.FC = () => {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="border-t border-slate-100 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
-                      {faq.a}
-                    </div>
-                  )}
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${idx}`}
+                    hidden={!isOpen}
+                    className="border-t border-slate-100 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600"
+                  >
+                    {faq.a}
+                  </div>
                 </div>
               );
             })}

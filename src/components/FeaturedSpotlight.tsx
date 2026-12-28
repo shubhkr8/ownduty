@@ -26,6 +26,10 @@ export const FeaturedSpotlight: React.FC<FeaturedSpotlightProps> = ({ onOpenBook
               <img
                 src="/images/service-hospital.jpg"
                 alt="OwnDuty assistant calmly escorting a senior gentleman in a modern hospital OPD corridor"
+                width={1024}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#1557C0] shadow-sm backdrop-blur-sm">
@@ -82,6 +86,10 @@ export const FeaturedSpotlight: React.FC<FeaturedSpotlightProps> = ({ onOpenBook
               <img
                 src="/images/service-grocery.jpg"
                 alt="OwnDuty personal assistant handing a paper bag of fresh groceries to a smiling Indian homeowner"
+                width={1024}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="aspect-[16/10] w-full object-cover object-center transition-transform duration-500 hover:scale-[1.03]"
               />
               <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#15803D] shadow-sm backdrop-blur-sm">
