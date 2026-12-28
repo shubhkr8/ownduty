@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy: #0B1F44;
+  --color-navy-deep: #071530;
+  --color-brand: #1557C0;
+  --color-brand-bright: #1D68E2;
+  --color-accent: #F97316;
+  --color-accent-hover: #EA580C;
+  --color-whatsapp: #16A34A;
+  --color-whatsapp-dark: #15803D;
+  --color-surface: #FFFDF9;
+  --color-surface-soft: #F3F6FB;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0B1F44;
+    background-color: #FFFDF9;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.bg-hero-grid {
+  background-image:
+    radial-gradient(rgba(21, 87, 192, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-soft-dots {
+  background-image: radial-gradient(rgba(11, 31, 68, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.shadow-warm {
+  box-shadow: 0 12px 28px -8px rgba(249, 115, 22, 0.42);
+}
+
+.shadow-wa {
+  box-shadow: 0 12px 28px -8px rgba(22, 163, 74, 0.38);
+}
+
+.shadow-card {
+  box-shadow: 0 1px 2px rgba(11, 31, 68, 0.04), 0 12px 32px -16px rgba(11, 31, 68, 0.12);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 4px 12px rgba(11, 31, 68, 0.06), 0 22px 44px -18px rgba(21, 87, 192, 0.22);
+}
