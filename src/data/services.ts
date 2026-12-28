@@ -320,4 +320,8 @@ export const FAQS = [
     q: 'Can you handle airport and train station pick & drop with luggage?',
     a: 'Yes. Our assistant coordinates with your flight or train timing, meets passengers at the gate or platform, helps with luggage and cab coordination, and sends an arrival confirmation to your family on WhatsApp.',
   },
+  {
+    q: 'Which areas in Kolkata does OwnDuty cover?',
+    a: 'Our primary hub is Madhyamgram, Kolkata, with regular service across Barasat, Hridaypur, New Barrackpore, Birati, Dum Dum, Kolkata Airport (CCU), Sodepur, Jessore Road, Salt Lake, New Town / Rajarhat, and Sealdah or Howrah station transfers.',
+  },
 ];

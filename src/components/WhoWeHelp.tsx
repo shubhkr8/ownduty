@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, Users } from 'lucide-react';
+import { ChevronDown, MapPin, Users } from 'lucide-react';
+import { BUSINESS } from '../config/business';
 import { FAQS, WHO_WE_HELP } from '../data/services';
 
 export const WhoWeHelp: React.FC = () => {
@@ -38,6 +39,42 @@ export const WhoWeHelp: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Local Service Coverage (Madhyamgram & Greater Kolkata) */}
+        <div
+          id="areas"
+          className="mt-16 rounded-3xl border border-blue-100 bg-gradient-to-br from-[#F4F8FF] via-white to-orange-50/50 p-6 sm:p-8"
+        >
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1557C0] shadow-xs">
+                <MapPin className="h-3.5 w-3.5 text-[#F97316]" />
+                Service Areas
+              </span>
+              <h2 className="mt-3 font-display text-2xl font-extrabold tracking-tight text-[#0B1F44] sm:text-3xl">
+                Serving Madhyamgram &amp; Across Kolkata
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                Fast local dispatch from our Madhyamgram hub for hospital OPDs, senior care, bank errands, home emergencies, and Kolkata Airport (CCU) or train station transfers.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2 lg:max-w-lg lg:justify-end">
+              {BUSINESS.servedAreas.map((area) => (
+                <span
+                  key={area}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                    area === BUSINESS.primaryArea
+                      ? 'bg-[#0B1F44] text-white shadow-xs'
+                      : 'border border-slate-200 bg-white text-slate-700'
+                  }`}
+                >
+                  {area}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* FAQ Accordion */}

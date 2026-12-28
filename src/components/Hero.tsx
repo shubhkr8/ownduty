@@ -70,7 +70,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2410C] shadow-xs sm:text-[13px]">
               <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
-              <span>Daily Personal Assistants · {BUSINESS.hoursDisplay}, Every Day</span>
+              <span>{BUSINESS.primaryArea}, {BUSINESS.city} · {BUSINESS.hoursDisplay}, Every Day</span>
             </div>
 
             <h1 className="mt-5 font-display text-[2.45rem] font-extrabold leading-[1.06] tracking-tight text-[#0B1F44] sm:text-5xl lg:text-[3.55rem]">
@@ -94,7 +94,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-[1.1rem]">
-              Hire trusted, ID-verified local assistants for{' '}
+              Hire trusted, ID-verified personal assistants in{' '}
+              <strong className="font-semibold text-[#0B1F44]">
+                Madhyamgram &amp; Kolkata
+              </strong>{' '}
+              for{' '}
               <strong className="font-semibold text-[#0B1F44]">
                 OPD &amp; hospital visits, groceries, bank documentation, home emergencies, office errands,
               </strong>{' '}

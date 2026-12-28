@@ -1,7 +1,7 @@
 {
   "name": "OwnDuty — Personal Assistant Services",
   "short_name": "OwnDuty",
-  "description": "Book trusted personal assistants on WhatsApp for OPD consultation, hospital visits, grocery shopping, bank documentation, home emergencies, office tasks, and airport or train station pick & drop.",
+  "description": "Book trusted personal assistants on WhatsApp in Madhyamgram & Kolkata for OPD consultation, hospital visits, grocery shopping, bank documentation, home emergencies, office tasks, and airport or train station pick & drop.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFDF9",

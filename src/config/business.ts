@@ -14,7 +14,24 @@ export const BUSINESS = {
   whatsappNumber: '919093646687',
   hoursDisplay: '8 AM – 10 PM',
   daysDisplay: 'Open Every Day',
-  serviceAreaLabel: 'Local City & Surrounding Areas',
+  primaryArea: 'Madhyamgram',
+  city: 'Kolkata',
+  state: 'West Bengal',
+  serviceAreaLabel: 'Madhyamgram, Kolkata & Nearby Areas',
+  servedAreas: [
+    'Madhyamgram',
+    'Barasat',
+    'Hridaypur',
+    'New Barrackpore',
+    'Birati',
+    'Kolkata Airport (CCU)',
+    'Dum Dum',
+    'Sodepur',
+    'Jessore Road',
+    'Salt Lake',
+    'New Town / Rajarhat',
+    'Sealdah & Howrah Transfers',
+  ],
 } as const;
 
 export interface BookingPayload {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Clock, Globe, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, Globe, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { BUSINESS } from '../config/business';
 import { BrandLogo } from './BrandLogo';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -156,6 +156,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBooking }) => {
                 <a href={`mailto:${BUSINESS.email}`} className="hover:text-orange-300">
                   {BUSINESS.email}
                 </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <MapPin className="h-4 w-4 text-[#F97316]" />
+                <span>{BUSINESS.serviceAreaLabel}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Globe className="h-4 w-4 text-[#F97316]" />
