@@ -34,6 +34,7 @@ interface HubService {
   ring: 'blue' | 'orange';
   icon: LucideIcon;
   desktopClass: string;
+  orbitPos: { left: string; top: string };
 }
 
 const HUB_SERVICES: HubService[] = [
@@ -48,6 +49,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'blue',
     icon: Stethoscope,
     desktopClass: 'left-[2%] top-[16%]',
+    orbitPos: { left: '12%', top: '36%' },
   },
   {
     id: 'medicine',
@@ -60,6 +62,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'orange',
     icon: Pill,
     desktopClass: 'left-[18%] top-[2%]',
+    orbitPos: { left: '28%', top: '12%' },
   },
   {
     id: 'airport',
@@ -72,6 +75,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'orange',
     icon: Plane,
     desktopClass: 'left-[1%] top-[53%]',
+    orbitPos: { left: '12%', top: '64%' },
   },
   {
     id: 'elderly',
@@ -84,6 +88,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'blue',
     icon: HeartHandshake,
     desktopClass: 'left-[18%] bottom-[2%]',
+    orbitPos: { left: '28%', top: '88%' },
   },
   {
     id: 'grocery',
@@ -96,6 +101,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'blue',
     icon: ShoppingCart,
     desktopClass: 'right-[18%] top-[2%]',
+    orbitPos: { left: '72%', top: '12%' },
   },
   {
     id: 'bank',
@@ -108,6 +114,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'orange',
     icon: Landmark,
     desktopClass: 'right-[2%] top-[16%]',
+    orbitPos: { left: '88%', top: '36%' },
   },
   {
     id: 'bills',
@@ -120,6 +127,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'blue',
     icon: Zap,
     desktopClass: 'right-[1%] top-[53%]',
+    orbitPos: { left: '88%', top: '64%' },
   },
   {
     id: 'reports',
@@ -132,6 +140,7 @@ const HUB_SERVICES: HubService[] = [
     ring: 'orange',
     icon: FileCheck2,
     desktopClass: 'right-[18%] bottom-[2%]',
+    orbitPos: { left: '72%', top: '88%' },
   },
 ];
 
@@ -284,31 +293,66 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
           <PhoneHubCard activeService={activeService} onSelect={setActiveId} onOpenBooking={onOpenBooking} />
         </div>
 
-        {/* Tablet & Mobile Clean Responsive Layout */}
-        <div className="mt-9 flex flex-col items-center gap-8 lg:hidden">
-          <PhoneHubCard activeService={activeService} onSelect={setActiveId} onOpenBooking={onOpenBooking} />
+        {/* Tablet & Mobile Orbital Circle Around Smaller Phone */}
+        <div className="mt-7 lg:hidden">
+          <div className="relative mx-auto h-[396px] w-full max-w-[356px] sm:h-[510px] sm:max-w-[540px]">
+            {/* Concentric Orbit Rings behind mobile hub */}
+            <svg
+              viewBox="0 0 360 396"
+              className="pointer-events-none absolute inset-0 h-full w-full"
+              fill="none"
+              aria-hidden="true"
+            >
+              <ellipse
+                cx="180"
+                cy="198"
+                rx="136"
+                ry="152"
+                stroke="#1557C0"
+                strokeOpacity="0.22"
+                strokeWidth="1.5"
+                strokeDasharray="5 6"
+              />
+              <ellipse
+                cx="180"
+                cy="198"
+                rx="100"
+                ry="114"
+                stroke="#F97316"
+                strokeOpacity="0.22"
+                strokeWidth="1.25"
+                strokeDasharray="4 7"
+              />
+              <circle cx="180" cy="198" r="78" stroke="#1557C0" strokeOpacity="0.08" strokeWidth="14" />
+            </svg>
 
-          <div className="grid w-full grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-            {HUB_SERVICES.map((svc) => {
+            {/* 8 Orbiting Circular Bubbles */}
+            {HUB_SERVICES.map((svc, idx) => {
               const Icon = svc.icon;
               const isSelected = svc.id === activeId;
               const ringColor = svc.ring === 'blue' ? 'border-[#1557C0]' : 'border-[#F97316]';
               const badgeBg = svc.ring === 'blue' ? 'bg-[#1557C0]' : 'bg-[#F97316]';
 
               return (
-                <button
+                <motion.button
                   key={svc.id}
                   type="button"
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.35, delay: idx * 0.03 }}
+                  style={{ left: svc.orbitPos.left, top: svc.orbitPos.top }}
                   onClick={() => {
                     setActiveId(svc.id);
                     onOpenBooking(svc.bookingTitle);
                   }}
-                  className="flex cursor-pointer flex-col items-center text-center"
+                  aria-label={`Book ${svc.label} on WhatsApp`}
+                  className="group absolute z-10 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center text-center focus:outline-none"
                 >
                   <div className="relative">
                     <div
-                      className={`h-24 w-24 overflow-hidden rounded-full border-[3.5px] ${ringColor} bg-white p-0.5 shadow-card sm:h-26 sm:w-26 ${
-                        isSelected ? 'ring-4 ring-[#1557C0]/20' : ''
+                      className={`h-[56px] w-[56px] overflow-hidden rounded-full border-[3px] ${ringColor} bg-white p-0.5 shadow-card transition-all sm:h-[78px] sm:w-[78px] sm:border-[3.5px] ${
+                        isSelected ? 'scale-105 ring-4 ring-[#1557C0]/20' : 'active:scale-95'
                       }`}
                     >
                       <img
@@ -322,17 +366,48 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
                       />
                     </div>
                     <span
-                      className={`absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white ${badgeBg} text-white shadow-sm`}
+                      className={`absolute -bottom-0.5 -right-0.5 flex h-5.5 w-5.5 items-center justify-center rounded-full border-[1.5px] border-white ${badgeBg} text-white shadow-sm sm:h-7 sm:w-7`}
                     >
-                      <Icon className="h-4 w-4" />
+                      <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" strokeWidth={2.3} />
                     </span>
                   </div>
-                  <span className="mt-2.5 text-xs font-bold leading-snug text-[#0B1F44] sm:text-[13px]">
-                    {svc.label}
+                  <span
+                    className={`mt-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-[9.5px] font-bold leading-tight shadow-xs transition-colors sm:mt-1.5 sm:px-2.5 sm:py-1 sm:text-[11px] ${
+                      isSelected
+                        ? 'border-[#0B1F44] bg-[#0B1F44] text-white'
+                        : 'border-slate-200/90 bg-white/95 text-[#0B1F44]'
+                    }`}
+                  >
+                    {svc.shortLabel}
                   </span>
-                </button>
+                </motion.button>
               );
             })}
+
+            {/* Smaller Center Phone Mockup */}
+            <div className="absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
+              <MiniPhoneCard activeService={activeService} onOpenBooking={onOpenBooking} />
+            </div>
+          </div>
+
+          {/* Comfortable thumb-tap CTA card right below the mobile orbit */}
+          <div className="mx-auto mt-4 flex max-w-[356px] items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-card sm:max-w-[460px]">
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-extrabold text-[#0B1F44]">
+                {activeService.label}
+              </p>
+              <p className="truncate text-[11.5px] font-medium text-slate-500">
+                {activeService.caption}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenBooking(activeService.bookingTitle)}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#16A34A] px-4 py-2.5 text-xs font-bold text-white shadow-wa active:scale-[0.98]"
+            >
+              <WhatsAppIcon className="h-3.5 w-3.5" />
+              <span>Book</span>
+            </button>
           </div>
         </div>
 
@@ -352,6 +427,64 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
         </div>
       </div>
     </section>
+  );
+};
+
+interface MiniPhoneCardProps {
+  activeService: HubService;
+  onOpenBooking: (presetTitle: string) => void;
+}
+
+const MiniPhoneCard: React.FC<MiniPhoneCardProps> = ({ activeService, onOpenBooking }) => {
+  const ActiveIcon = activeService.icon;
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.4 }}
+      className="w-[122px] rounded-[1.55rem] border-[4.5px] border-[#0B1F44] bg-white px-2.5 pb-2.5 pt-2 shadow-[0_18px_36px_-14px_rgba(11,31,68,0.42)] sm:w-[168px] sm:rounded-[2rem] sm:border-[5.5px] sm:px-3.5 sm:pb-3.5 sm:pt-2.5"
+    >
+      {/* Dynamic island */}
+      <div
+        className="mx-auto mb-1.5 h-2 w-10 rounded-full bg-[#0B1F44] sm:mb-2 sm:h-2.5 sm:w-14"
+        aria-hidden="true"
+      />
+
+      <div className="flex flex-col items-center text-center">
+        <span className="font-display text-[13px] font-extrabold leading-none tracking-tight sm:text-base">
+          <span className="text-[#0B1F44]">Own</span>
+          <span className="text-[#F97316]">Duty</span>
+        </span>
+        <p className="mt-1 text-[9.5px] font-bold text-slate-500 sm:text-[11px]">
+          Namaste! 🙏
+        </p>
+
+        {/* Highlighted Active Service */}
+        <div className="mt-2 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1557C0] sm:mt-2.5 sm:h-11 sm:w-11">
+          <ActiveIcon className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5" strokeWidth={2.2} />
+        </div>
+        <p className="mt-1.5 line-clamp-1 w-full text-[9.5px] font-extrabold text-[#0B1F44] sm:text-xs">
+          {activeService.shortLabel}
+        </p>
+      </div>
+
+      {/* Compact Book Button */}
+      <button
+        type="button"
+        onClick={() => onOpenBooking(activeService.bookingTitle)}
+        className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#F97316] px-2 py-1.5 text-[9.5px] font-extrabold text-white shadow-sm active:scale-95 sm:mt-2.5 sm:py-2 sm:text-[11px]"
+      >
+        <WhatsAppIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+        <span>Book</span>
+        <ArrowRight className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
+      </button>
+
+      <p className="mt-1.5 flex items-center justify-center gap-1 text-[7.5px] font-semibold text-slate-400 sm:text-[9px]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A]" aria-hidden="true" />
+        <span>WhatsApp Booking</span>
+      </p>
+    </motion.div>
   );
 };
 
