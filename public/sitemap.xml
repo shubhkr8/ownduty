@@ -21,5 +21,35 @@
       <image:title>OwnDuty Daily Grocery Shopping and Home Errand Helper</image:title>
       <image:caption>OwnDuty personal assistant delivering fresh hand-picked groceries at home with original receipts.</image:caption>
     </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-elderly.jpg</image:loc>
+      <image:title>OwnDuty Elderly Care Companion in Madhyamgram Kolkata</image:title>
+      <image:caption>Female OwnDuty assistant warmly supporting a senior woman at home.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-airport.jpg</image:loc>
+      <image:title>OwnDuty Kolkata Airport and Train Station Pick and Drop Help</image:title>
+      <image:caption>OwnDuty assistant helping a senior couple with luggage at airport arrivals.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-bank.jpg</image:loc>
+      <image:title>OwnDuty Bank and KYC Documentation Assistance</image:title>
+      <image:caption>OwnDuty assistant helping a senior gentleman complete bank documentation forms.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-medicine.jpg</image:loc>
+      <image:title>OwnDuty Medicine and Pharmacy Run Delivery</image:title>
+      <image:caption>OwnDuty assistant handing prescription medicines with original pharmacy bill.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-reports.jpg</image:loc>
+      <image:title>OwnDuty Lab Report Collection Service</image:title>
+      <image:caption>Female OwnDuty assistant delivering diagnostic lab reports at home.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.ownduty.com/images/service-bills.jpg</image:loc>
+      <image:title>OwnDuty Bill Payment and Utility Assistance</image:title>
+      <image:caption>Happy homeowner receiving bill payment confirmation with stamped receipt.</image:caption>
+    </image:image>
   </url>
 </urlset>

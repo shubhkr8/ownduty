@@ -2,6 +2,7 @@ import React, { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { EcosystemBanner } from './components/EcosystemBanner';
 import { ServicesSection } from './components/ServicesSection';
 import { FeaturedSpotlight } from './components/FeaturedSpotlight';
 import { HowItWorks } from './components/HowItWorks';
@@ -66,6 +67,7 @@ export const App: React.FC = () => {
         <Navbar onOpenBooking={(title) => openBooking(title)} />
         <main>
           <Hero onOpenBooking={(title, details) => openBooking(title, details)} />
+          <EcosystemBanner onOpenBooking={(title) => openBooking(title)} />
           <ServicesSection
             onBookService={handleBookService}
             onOpenCustomBooking={handleOpenCustom}

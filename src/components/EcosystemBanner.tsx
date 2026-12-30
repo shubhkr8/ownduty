@@ -1,0 +1,437 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Clock,
+  FileCheck2,
+  HeartHandshake,
+  Home,
+  Landmark,
+  Pill,
+  Plane,
+  ShieldCheck,
+  ShoppingCart,
+  Stethoscope,
+  Zap,
+  type LucideIcon,
+} from 'lucide-react';
+import { BUSINESS } from '../config/business';
+import { BrandLogo } from './BrandLogo';
+import { WhatsAppIcon } from './WhatsAppIcon';
+
+interface EcosystemBannerProps {
+  onOpenBooking: (presetTitle: string) => void;
+}
+
+interface HubService {
+  id: string;
+  label: string;
+  shortLabel: string;
+  bookingTitle: string;
+  caption: string;
+  image: string;
+  alt: string;
+  ring: 'blue' | 'orange';
+  icon: LucideIcon;
+  desktopClass: string;
+}
+
+const HUB_SERVICES: HubService[] = [
+  {
+    id: 'hospital',
+    label: 'Hospital Companion',
+    shortLabel: 'Hospital',
+    bookingTitle: 'Hospital Visit Companion',
+    caption: 'OPD escort, tokens & billing support',
+    image: '/images/service-hospital.jpg',
+    alt: 'OwnDuty assistant accompanying a senior man in a hospital OPD corridor',
+    ring: 'blue',
+    icon: Stethoscope,
+    desktopClass: 'left-[2%] top-[16%]',
+  },
+  {
+    id: 'medicine',
+    label: 'Medicine Delivery',
+    shortLabel: 'Medicine',
+    bookingTitle: 'Medicine & Pharmacy Run',
+    caption: 'Original pharmacy bill shared on WhatsApp',
+    image: '/images/service-medicine.jpg',
+    alt: 'OwnDuty assistant delivering prescription medicines to a senior gentleman',
+    ring: 'orange',
+    icon: Pill,
+    desktopClass: 'left-[18%] top-[2%]',
+  },
+  {
+    id: 'airport',
+    label: 'Airport & Rail Pick & Drop',
+    shortLabel: 'Airport/Rail',
+    bookingTitle: 'Airport Pick & Drop Help',
+    caption: 'CCU Airport, Barasat, Dum Dum & Sealdah',
+    image: '/images/service-airport.jpg',
+    alt: 'OwnDuty assistant helping a senior couple with luggage at airport arrivals',
+    ring: 'orange',
+    icon: Plane,
+    desktopClass: 'left-[1%] top-[53%]',
+  },
+  {
+    id: 'elderly',
+    label: 'Elderly Care',
+    shortLabel: 'Elderly Care',
+    bookingTitle: 'Elderly Care Companion',
+    caption: 'Patient check-ins & family photo updates',
+    image: '/images/service-elderly.jpg',
+    alt: 'Female OwnDuty assistant warmly supporting a smiling senior woman at home',
+    ring: 'blue',
+    icon: HeartHandshake,
+    desktopClass: 'left-[18%] bottom-[2%]',
+  },
+  {
+    id: 'grocery',
+    label: 'Grocery Shopping',
+    shortLabel: 'Grocery',
+    bookingTitle: 'Grocery & Market Shopping',
+    caption: 'Hand-picked essentials from local markets',
+    image: '/images/service-grocery.jpg',
+    alt: 'OwnDuty assistant delivering fresh groceries to a family home',
+    ring: 'blue',
+    icon: ShoppingCart,
+    desktopClass: 'right-[18%] top-[2%]',
+  },
+  {
+    id: 'bank',
+    label: 'Bank & KYC Work',
+    shortLabel: 'Bank Work',
+    bookingTitle: 'Bank & Documentation Help',
+    caption: 'Forms, passbook, cheques & branch visits',
+    image: '/images/service-bank.jpg',
+    alt: 'OwnDuty assistant helping a senior man with bank documentation forms',
+    ring: 'orange',
+    icon: Landmark,
+    desktopClass: 'right-[2%] top-[16%]',
+  },
+  {
+    id: 'bills',
+    label: 'Bill Payment',
+    shortLabel: 'Bills',
+    bookingTitle: 'Bill Payment & Utilities',
+    caption: 'Utility counters with stamped receipts',
+    image: '/images/service-bills.jpg',
+    alt: 'Happy homeowner seeing bill payment confirmation on her phone',
+    ring: 'blue',
+    icon: Zap,
+    desktopClass: 'right-[1%] top-[53%]',
+  },
+  {
+    id: 'reports',
+    label: 'Report Collection',
+    shortLabel: 'Reports',
+    bookingTitle: 'Lab Report Collection',
+    caption: 'Diagnostic pickup & instant PDF photo',
+    image: '/images/service-reports.jpg',
+    alt: 'Female OwnDuty assistant handing a medical report folder at home',
+    ring: 'orange',
+    icon: FileCheck2,
+    desktopClass: 'right-[18%] bottom-[2%]',
+  },
+];
+
+const RIBBON_ITEMS = [
+  { icon: Home, label: 'For Families' },
+  { icon: HeartHandshake, label: 'For Elders' },
+  { icon: ShieldCheck, label: 'Verified Assistants' },
+  { icon: Clock, label: 'Save Time, Every Day' },
+];
+
+export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking }) => {
+  const [activeId, setActiveId] = useState<string>(HUB_SERVICES[0].id);
+  const activeService = HUB_SERVICES.find((s) => s.id === activeId) ?? HUB_SERVICES[0];
+
+  return (
+    <section
+      id="ecosystem"
+      aria-labelledby="ecosystem-heading"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#F4F8FF] to-[#FFFDF9] py-16 sm:py-22"
+    >
+      {/* Subtle architectural wave tints echoing OwnDuty brand */}
+      <div
+        className="pointer-events-none absolute -left-28 top-10 h-80 w-80 rounded-full bg-[#F97316]/8 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -right-28 bottom-16 h-96 w-96 rounded-full bg-[#1557C0]/10 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header echoing the banner's crisp tagline */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1557C0] sm:text-xs">
+            <span className="hidden h-px w-8 bg-[#1557C0]/30 sm:block" />
+            <span>One Platform. Every Daily Task. Done For You.</span>
+            <span className="hidden h-px w-8 bg-[#1557C0]/30 sm:block" />
+          </div>
+          <h2
+            id="ecosystem-heading"
+            className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0B1F44] sm:text-4xl lg:text-[2.65rem]"
+          >
+            Your Personal Task Hub — Right on WhatsApp
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+            Tap any daily task below to preview and book an ID-verified assistant across{' '}
+            <strong className="font-semibold text-[#0B1F44]">
+              {BUSINESS.primaryArea} &amp; {BUSINESS.city}
+            </strong>
+            . Zero app downloads needed.
+          </p>
+        </div>
+
+        {/* Desktop Interactive Radial Ecosystem */}
+        <div className="relative mx-auto mt-10 hidden min-h-[650px] max-w-[1160px] items-center justify-center lg:flex">
+          {/* Concentric Orbit Rings */}
+          <svg
+            viewBox="0 0 960 640"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+            fill="none"
+            aria-hidden="true"
+          >
+            <ellipse
+              cx="480"
+              cy="320"
+              rx="255"
+              ry="205"
+              stroke="#1557C0"
+              strokeOpacity="0.18"
+              strokeWidth="1.5"
+              strokeDasharray="6 8"
+            />
+            <ellipse
+              cx="480"
+              cy="320"
+              rx="365"
+              ry="265"
+              stroke="#F97316"
+              strokeOpacity="0.2"
+              strokeWidth="1.5"
+              strokeDasharray="4 10"
+            />
+            <circle cx="480" cy="320" r="195" stroke="#1557C0" strokeOpacity="0.09" strokeWidth="20" />
+            <circle cx="480" cy="320" r="150" stroke="#F97316" strokeOpacity="0.08" strokeWidth="2" />
+          </svg>
+
+          {/* 8 Orbiting Service Bubbles */}
+          {HUB_SERVICES.map((svc, idx) => {
+            const Icon = svc.icon;
+            const isSelected = svc.id === activeId;
+            const ringColor = svc.ring === 'blue' ? 'border-[#1557C0]' : 'border-[#F97316]';
+            const badgeBg = svc.ring === 'blue' ? 'bg-[#1557C0]' : 'bg-[#F97316]';
+
+            return (
+              <motion.button
+                key={svc.id}
+                type="button"
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                onMouseEnter={() => setActiveId(svc.id)}
+                onFocus={() => setActiveId(svc.id)}
+                onClick={() => {
+                  setActiveId(svc.id);
+                  onOpenBooking(svc.bookingTitle);
+                }}
+                aria-label={`Book ${svc.label} on WhatsApp`}
+                className={`group absolute ${svc.desktopClass} z-10 flex w-[178px] cursor-pointer flex-col items-center text-center focus:outline-none`}
+              >
+                <div className="relative">
+                  <div
+                    className={`h-[124px] w-[124px] overflow-hidden rounded-full border-[4px] ${ringColor} bg-white p-1 shadow-card transition-all duration-300 ${
+                      isSelected
+                        ? 'scale-105 shadow-card-hover ring-4 ring-[#1557C0]/15'
+                        : 'group-hover:scale-105 group-hover:shadow-card-hover'
+                    }`}
+                  >
+                    <img
+                      src={svc.image}
+                      alt={svc.alt}
+                      width={400}
+                      height={400}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full rounded-full object-cover object-top"
+                    />
+                  </div>
+                  <span
+                    className={`absolute -bottom-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white ${badgeBg} text-white shadow-md`}
+                  >
+                    <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                  </span>
+                </div>
+
+                <span
+                  className={`mt-2.5 inline-block rounded-full border px-3 py-1 text-xs font-bold leading-tight shadow-xs transition-colors ${
+                    isSelected
+                      ? 'border-[#0B1F44] bg-[#0B1F44] text-white'
+                      : 'border-slate-200/90 bg-white text-[#0B1F44] group-hover:border-[#1557C0]/40'
+                  }`}
+                >
+                  {svc.label}
+                </span>
+              </motion.button>
+            );
+          })}
+
+          {/* Center Interactive OwnDuty Quick-Book Phone */}
+          <PhoneHubCard activeService={activeService} onSelect={setActiveId} onOpenBooking={onOpenBooking} />
+        </div>
+
+        {/* Tablet & Mobile Clean Responsive Layout */}
+        <div className="mt-9 flex flex-col items-center gap-8 lg:hidden">
+          <PhoneHubCard activeService={activeService} onSelect={setActiveId} onOpenBooking={onOpenBooking} />
+
+          <div className="grid w-full grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
+            {HUB_SERVICES.map((svc) => {
+              const Icon = svc.icon;
+              const isSelected = svc.id === activeId;
+              const ringColor = svc.ring === 'blue' ? 'border-[#1557C0]' : 'border-[#F97316]';
+              const badgeBg = svc.ring === 'blue' ? 'bg-[#1557C0]' : 'bg-[#F97316]';
+
+              return (
+                <button
+                  key={svc.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveId(svc.id);
+                    onOpenBooking(svc.bookingTitle);
+                  }}
+                  className="flex cursor-pointer flex-col items-center text-center"
+                >
+                  <div className="relative">
+                    <div
+                      className={`h-24 w-24 overflow-hidden rounded-full border-[3.5px] ${ringColor} bg-white p-0.5 shadow-card sm:h-26 sm:w-26 ${
+                        isSelected ? 'ring-4 ring-[#1557C0]/20' : ''
+                      }`}
+                    >
+                      <img
+                        src={svc.image}
+                        alt={svc.alt}
+                        width={400}
+                        height={400}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full rounded-full object-cover object-top"
+                      />
+                    </div>
+                    <span
+                      className={`absolute -bottom-0.5 -right-0.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white ${badgeBg} text-white shadow-sm`}
+                    >
+                      <Icon className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <span className="mt-2.5 text-xs font-bold leading-snug text-[#0B1F44] sm:text-[13px]">
+                    {svc.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Signature Navy Trust Ribbon echoing attached poster */}
+        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl bg-gradient-to-r from-[#0B1F44] via-[#1557C0] to-[#0B1F44] p-4 shadow-xl sm:rounded-full sm:px-8 sm:py-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:divide-x sm:divide-white/20">
+            {RIBBON_ITEMS.map(({ icon: Icon, label }) => (
+              <div
+                key={label}
+                className="flex items-center justify-center gap-2.5 text-white sm:px-3"
+              >
+                <Icon className="h-5 w-5 shrink-0 text-orange-300" />
+                <span className="text-xs font-bold leading-tight sm:text-[13px]">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+interface PhoneHubCardProps {
+  activeService: HubService;
+  onSelect: (id: string) => void;
+  onOpenBooking: (presetTitle: string) => void;
+}
+
+const PhoneHubCard: React.FC<PhoneHubCardProps> = ({
+  activeService,
+  onSelect,
+  onOpenBooking,
+}) => {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45 }}
+      className="relative z-20 w-[292px] rounded-[2.6rem] border-[7px] border-[#0B1F44] bg-white p-4 shadow-[0_28px_60px_-20px_rgba(11,31,68,0.38)] sm:w-[308px]"
+    >
+      {/* Subtle dynamic island */}
+      <div className="mx-auto mb-3 h-4 w-20 rounded-full bg-[#0B1F44]" aria-hidden="true" />
+
+      <div className="flex flex-col items-center text-center">
+        <BrandLogo size="sm" />
+        <p className="mt-2.5 text-sm font-extrabold text-[#0B1F44]">Namaste! 🙏</p>
+        <p className="text-xs font-medium text-slate-500">How can we help you today?</p>
+      </div>
+
+      {/* 8 Live Selectable Service Tiles */}
+      <div className="mt-4 grid grid-cols-4 gap-2">
+        {HUB_SERVICES.map((svc) => {
+          const Icon = svc.icon;
+          const isSelected = svc.id === activeService.id;
+          return (
+            <button
+              key={svc.id}
+              type="button"
+              onClick={() => onSelect(svc.id)}
+              className={`flex cursor-pointer flex-col items-center rounded-xl border p-1.5 transition-all ${
+                isSelected
+                  ? 'border-[#1557C0] bg-blue-50 text-[#1557C0] shadow-xs'
+                  : 'border-slate-100 bg-slate-50/80 text-slate-600 hover:border-slate-200 hover:bg-white'
+              }`}
+              aria-pressed={isSelected}
+              title={svc.label}
+            >
+              <Icon className="h-4.5 w-4.5" strokeWidth={2} />
+              <span className="mt-1 line-clamp-1 text-[9.5px] font-bold leading-none">
+                {svc.shortLabel.split('/')[0]}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Service Preview */}
+      <div className="mt-3.5 rounded-2xl border border-slate-100 bg-[#F3F6FB] px-3 py-2.5 text-center">
+        <p className="text-xs font-extrabold text-[#0B1F44]">{activeService.label}</p>
+        <p className="mt-0.5 text-[11px] font-medium text-slate-600">{activeService.caption}</p>
+      </div>
+
+      {/* Real Action Button → Opens WhatsApp Booking */}
+      <button
+        type="button"
+        onClick={() => onOpenBooking(activeService.bookingTitle)}
+        className="mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F97316] px-4 py-3 text-xs font-extrabold text-white shadow-warm hover:bg-[#EA580C] transition-all active:scale-[0.98]"
+      >
+        <WhatsAppIcon className="h-4 w-4" />
+        <span>Book {activeService.shortLabel}</span>
+        <ArrowRight className="h-3.5 w-3.5" />
+      </button>
+
+      {/* Honest footer pill — replaces fake mobile app tabs */}
+      <div className="mt-3 flex items-center justify-center gap-1.5 border-t border-slate-100 pt-2.5 text-[10.5px] font-semibold text-slate-500">
+        <span className="h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
+        <span>WhatsApp Booking · No App Needed</span>
+      </div>
+    </motion.div>
+  );
+};
