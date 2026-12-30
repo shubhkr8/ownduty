@@ -42,8 +42,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
 
   return (
     <section
-      id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-[#F4F8FF] via-[#FFFDF9] to-[#FFFDF9] pb-14 pt-8 sm:pb-20 sm:pt-12"
+      id="about"
+      className="relative overflow-hidden bg-[#FFFDF9] pb-14 pt-12 sm:pb-18 sm:pt-16"
     >
       {/* Subtle layered architectural accents */}
       <div
@@ -64,19 +64,20 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           {/* Left Copy Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#F97316]/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#C2410C] shadow-xs sm:text-[13px]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#1557C0]/20 bg-blue-50/70 px-3.5 py-1.5 text-xs font-semibold text-[#1557C0] sm:text-[13px]">
               <Sparkles className="h-3.5 w-3.5 text-[#F97316]" />
-              <span>{BUSINESS.primaryArea}, {BUSINESS.city} · {BUSINESS.hoursDisplay}, Every Day</span>
+              <span>Why Families Trust OwnDuty</span>
             </div>
 
-            <h1 className="mt-5 font-display text-[2.45rem] font-extrabold leading-[1.06] tracking-tight text-[#0B1F44] sm:text-5xl lg:text-[3.55rem]">
-              Your Daily Tasks,{' '}
+            <h2 className="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-[#0B1F44] sm:text-4xl lg:text-[2.75rem]">
+              Real Human Help,{' '}
               <span className="relative inline-block text-[#F97316]">
-                Our Responsibility.
+                Right at Your Doorstep.
                 <svg
                   viewBox="0 0 320 14"
                   className="absolute -bottom-1.5 left-0 w-full text-[#F97316]/35"
@@ -91,7 +92,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                   />
                 </svg>
               </span>
-            </h1>
+            </h2>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-[1.1rem]">
               Hire trusted, ID-verified personal assistants in{' '}
@@ -163,8 +164,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
           {/* Right Visual Column */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="relative lg:col-span-6"
           >
             {/* Subtle brand curve backdrop */}
@@ -183,7 +185,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
                 alt="Smiling OwnDuty personal assistant accompanying a senior Indian woman at home"
                 width={1152}
                 height={864}
-                fetchPriority="high"
+                loading="lazy"
                 decoding="async"
                 className="aspect-[4/3] w-full object-cover object-top"
               />
@@ -224,8 +226,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking }) => {
         {/* Interactive Quick Task Booking Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="relative z-10 mt-12 rounded-3xl border border-slate-200/90 bg-white p-4 shadow-card sm:mt-16 sm:p-6"
         >
           <form onSubmit={handleQuickSubmit} className="flex flex-col gap-3 md:flex-row md:items-center">

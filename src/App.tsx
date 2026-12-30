@@ -66,8 +66,8 @@ export const App: React.FC = () => {
       <div className="min-h-screen bg-[#FFFDF9] text-[#0B1F44]">
         <Navbar onOpenBooking={(title) => openBooking(title)} />
         <main>
-          <Hero onOpenBooking={(title, details) => openBooking(title, details)} />
           <EcosystemBanner onOpenBooking={(title) => openBooking(title)} />
+          <Hero onOpenBooking={(title, details) => openBooking(title, details)} />
           <ServicesSection
             onBookService={handleBookService}
             onOpenCustomBooking={handleOpenCustom}

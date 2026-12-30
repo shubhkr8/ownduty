@@ -157,9 +157,9 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
 
   return (
     <section
-      id="ecosystem"
-      aria-labelledby="ecosystem-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#F4F8FF] to-[#FFFDF9] py-16 sm:py-22"
+      id="top"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F4F8FF] via-[#FFFDF9] to-[#F4F8FF] pb-12 pt-5 sm:pb-14 sm:pt-7 lg:pt-8"
     >
       {/* Subtle architectural wave tints echoing OwnDuty brand */}
       <div
@@ -172,30 +172,33 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header echoing the banner's crisp tagline */}
+        {/* Top Hero Header — crisp H1 + Madhyamgram locality + instant dual CTA */}
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1557C0] sm:text-xs">
-            <span className="hidden h-px w-8 bg-[#1557C0]/30 sm:block" />
-            <span>One Platform. Every Daily Task. Done For You.</span>
-            <span className="hidden h-px w-8 bg-[#1557C0]/30 sm:block" />
+          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#F97316]/25 bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#C2410C] shadow-xs sm:text-xs">
+            <span>{BUSINESS.primaryArea}, {BUSINESS.city}</span>
+            <span className="text-[#F97316]/50" aria-hidden="true">•</span>
+            <span>{BUSINESS.hoursDisplay}, Every Day</span>
           </div>
-          <h2
-            id="ecosystem-heading"
-            className="mt-3 font-display text-3xl font-extrabold tracking-tight text-[#0B1F44] sm:text-4xl lg:text-[2.65rem]"
+
+          <h1
+            id="hero-heading"
+            className="mt-3 font-display text-[1.95rem] font-extrabold leading-[1.08] tracking-tight text-[#0B1F44] sm:text-4xl lg:text-[2.85rem]"
           >
-            Your Personal Task Hub — Right on WhatsApp
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-            Tap any daily task below to preview and book an ID-verified assistant across{' '}
-            <strong className="font-semibold text-[#0B1F44]">
-              {BUSINESS.primaryArea} &amp; {BUSINESS.city}
-            </strong>
-            . Zero app downloads needed.
+            Your Daily Tasks,{' '}
+            <span className="text-[#F97316]">Our Responsibility.</span>
+          </h1>
+
+          <p className="mx-auto mt-2.5 max-w-2xl text-xs font-semibold uppercase tracking-[0.16em] text-[#1557C0] sm:text-[13px]">
+            One Platform · Every Daily Task · Done For You on WhatsApp
+          </p>
+
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+            Tap any task around the phone to book an ID-verified assistant for OPD &amp; hospital visits, groceries, bank KYC, home emergencies, or airport &amp; station transfers.
           </p>
         </div>
 
         {/* Desktop Interactive Radial Ecosystem */}
-        <div className="relative mx-auto mt-10 hidden min-h-[650px] max-w-[1160px] items-center justify-center lg:flex">
+        <div className="relative mx-auto mt-6 hidden min-h-[580px] max-w-[1160px] items-center justify-center lg:flex">
           {/* Concentric Orbit Rings */}
           <svg
             viewBox="0 0 960 640"
@@ -238,10 +241,9 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
               <motion.button
                 key={svc.id}
                 type="button"
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.38, delay: idx * 0.035 }}
                 onMouseEnter={() => setActiveId(svc.id)}
                 onFocus={() => setActiveId(svc.id)}
                 onClick={() => {
@@ -264,7 +266,7 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
                       alt={svc.alt}
                       width={400}
                       height={400}
-                      loading="lazy"
+                      loading="eager"
                       decoding="async"
                       className="h-full w-full rounded-full object-cover object-top"
                     />
@@ -337,10 +339,9 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
                 <motion.button
                   key={svc.id}
                   type="button"
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.35, delay: idx * 0.03 }}
+                  initial={{ opacity: 0, scale: 0.88 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.32, delay: idx * 0.025 }}
                   style={{ left: svc.orbitPos.left, top: svc.orbitPos.top }}
                   onClick={() => {
                     setActiveId(svc.id);
@@ -412,7 +413,7 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
         </div>
 
         {/* Signature Navy Trust Ribbon echoing attached poster */}
-        <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl bg-gradient-to-r from-[#0B1F44] via-[#1557C0] to-[#0B1F44] p-4 shadow-xl sm:rounded-full sm:px-8 sm:py-4">
+        <div className="mx-auto mt-7 max-w-4xl overflow-hidden rounded-2xl bg-gradient-to-r from-[#0B1F44] via-[#1557C0] to-[#0B1F44] p-4 shadow-xl sm:mt-8 sm:rounded-full sm:px-8 sm:py-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:divide-x sm:divide-white/20">
             {RIBBON_ITEMS.map(({ icon: Icon, label }) => (
               <div
@@ -439,10 +440,9 @@ const MiniPhoneCard: React.FC<MiniPhoneCardProps> = ({ activeService, onOpenBook
   const ActiveIcon = activeService.icon;
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.4 }}
+      initial={{ opacity: 0, scale: 0.92 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.35 }}
       className="w-[122px] rounded-[1.55rem] border-[4.5px] border-[#0B1F44] bg-white px-2.5 pb-2.5 pt-2 shadow-[0_18px_36px_-14px_rgba(11,31,68,0.42)] sm:w-[168px] sm:rounded-[2rem] sm:border-[5.5px] sm:px-3.5 sm:pb-3.5 sm:pt-2.5"
     >
       {/* Dynamic island */}
@@ -501,10 +501,9 @@ const PhoneHubCard: React.FC<PhoneHubCardProps> = ({
 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
       className="relative z-20 w-[292px] rounded-[2.6rem] border-[7px] border-[#0B1F44] bg-white p-4 shadow-[0_28px_60px_-20px_rgba(11,31,68,0.38)] sm:w-[308px]"
     >
       {/* Subtle dynamic island */}
