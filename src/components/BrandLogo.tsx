@@ -70,11 +70,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         </span>
         {showTagline && (
           <span
-            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] ${
+            className={`mt-1 text-[10px] font-semibold uppercase tracking-[0.09em] ${
               variant === 'light' ? 'text-blue-200/80' : 'text-slate-500'
             }`}
           >
-            Your Trusted Assistant
+            Personal Task Assistant
           </span>
         )}
       </span>
