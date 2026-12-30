@@ -54,3 +54,138 @@
 .shadow-card-hover {
   box-shadow: 0 4px 12px rgba(11, 31, 68, 0.06), 0 22px 44px -18px rgba(21, 87, 192, 0.22);
 }
+
+/* --- Signature OwnDuty Motion Utilities (GPU-accelerated) --- */
+
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes live-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.animate-orbit-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin 64s linear infinite;
+}
+
+.animate-orbit-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbit-spin-reverse 82s linear infinite;
+}
+
+.animate-float-soft {
+  animation: float-soft 5.5s ease-in-out infinite;
+}
+
+.animate-wa-pulse {
+  animation: wa-pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-live-dot {
+  animation: live-dot 1.9s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Glossy hover sheen on primary CTAs */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(130%) skewX(-20deg);
+}
+
+/* Smooth CSS accordion animation without unmounting DOM (SEO-safe) */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-soft,
+  .animate-wa-pulse,
+  .animate-live-dot,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  .accordion-panel,
+  .btn-sheen::after {
+    transition: none !important;
+  }
+}

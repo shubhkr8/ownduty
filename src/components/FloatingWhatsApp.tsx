@@ -10,12 +10,16 @@ interface FloatingWhatsAppProps {
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenBooking }) => {
   return (
     <>
-      {/* Desktop Floating Pill */}
+      {/* Desktop Floating Pill with gentle breathing radar ring */}
       <div className="fixed bottom-6 right-6 z-40 hidden md:block">
+        <span
+          className="animate-wa-pulse pointer-events-none absolute inset-0 rounded-full bg-[#16A34A]/50"
+          aria-hidden="true"
+        />
         <button
           type="button"
           onClick={onOpenBooking}
-          className="group flex cursor-pointer items-center gap-2.5 rounded-full bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white shadow-wa hover:bg-[#15803D] transition-all hover:scale-[1.03] active:scale-[0.98]"
+          className="btn-sheen group relative flex cursor-pointer items-center gap-2.5 rounded-full bg-[#16A34A] px-5 py-3.5 text-sm font-bold text-white shadow-wa hover:bg-[#15803D] transition-all hover:scale-[1.04] active:scale-[0.98]"
           aria-label="Book an assistant on WhatsApp"
         >
           <WhatsAppIcon className="h-5 w-5" />

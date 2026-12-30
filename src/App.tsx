@@ -1,6 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
+import { ScrollProgress } from './components/ScrollProgress';
+import { BrandMarquee } from './components/BrandMarquee';
 import { Hero } from './components/Hero';
 import { EcosystemBanner } from './components/EcosystemBanner';
 import { ServicesSection } from './components/ServicesSection';
@@ -64,9 +66,11 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FFFDF9] text-[#0B1F44]">
+        <ScrollProgress />
         <Navbar onOpenBooking={(title) => openBooking(title)} />
         <main>
           <EcosystemBanner onOpenBooking={(title) => openBooking(title)} />
+          <BrandMarquee />
           <Hero onOpenBooking={(title, details) => openBooking(title, details)} />
           <ServicesSection
             onBookService={handleBookService}

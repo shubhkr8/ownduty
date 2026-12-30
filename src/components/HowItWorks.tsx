@@ -42,18 +42,23 @@ export const HowItWorks: React.FC = () => {
           </p>
         </div>
 
-        {/* 4 Steps */}
+        {/* 4 Steps with connecting desktop dashed rail */}
         <div className="relative mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div
+            className="pointer-events-none absolute left-[12%] right-[12%] top-11 hidden h-0.5 border-t-2 border-dashed border-[#1557C0]/25 lg:block"
+            aria-hidden="true"
+          />
           {HOW_IT_WORKS_STEPS.map((item, idx) => (
             <motion.div
               key={item.step}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className="relative rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card"
+              transition={{ duration: 0.42, delay: idx * 0.08 }}
+              whileHover={{ y: -5 }}
+              className="group relative rounded-3xl border border-slate-200/80 bg-white p-6 shadow-card transition-shadow duration-300 hover:border-[#1557C0]/30 hover:shadow-card-hover"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1F44] font-display text-base font-extrabold text-white">
+              <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1F44] font-display text-base font-extrabold text-white transition-all duration-300 group-hover:scale-110 group-hover:bg-[#F97316]">
                 {item.step}
               </span>
               <h3 className="mt-5 font-display text-lg font-bold text-[#0B1F44]">

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Clock,
@@ -153,7 +153,20 @@ const RIBBON_ITEMS = [
 
 export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking }) => {
   const [activeId, setActiveId] = useState<string>(HUB_SERVICES[0].id);
+  const [isPaused, setIsPaused] = useState(false);
   const activeService = HUB_SERVICES.find((s) => s.id === activeId) ?? HUB_SERVICES[0];
+
+  // Auto-cycle showcase gently through all 8 services until user interacts
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = window.setInterval(() => {
+      setActiveId((prev) => {
+        const idx = HUB_SERVICES.findIndex((s) => s.id === prev);
+        return HUB_SERVICES[(idx + 1) % HUB_SERVICES.length].id;
+      });
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [isPaused]);
 
   return (
     <section
@@ -175,6 +188,7 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
         {/* Top Hero Header — crisp H1 + Madhyamgram locality + instant dual CTA */}
         <div className="mx-auto max-w-3xl text-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-[#F97316]/25 bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#C2410C] shadow-xs sm:text-xs">
+            <span className="animate-live-dot h-2 w-2 rounded-full bg-[#16A34A]" aria-hidden="true" />
             <span>{BUSINESS.primaryArea}, {BUSINESS.city}</span>
             <span className="text-[#F97316]/50" aria-hidden="true">•</span>
             <span>{BUSINESS.hoursDisplay}, Every Day</span>
@@ -198,35 +212,43 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
         </div>
 
         {/* Desktop Interactive Radial Ecosystem */}
-        <div className="relative mx-auto mt-6 hidden min-h-[580px] max-w-[1160px] items-center justify-center lg:flex">
-          {/* Concentric Orbit Rings */}
+        <div
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+          className="relative mx-auto mt-6 hidden min-h-[580px] max-w-[1160px] items-center justify-center lg:flex"
+        >
+          {/* Gently Rotating Concentric Orbit Rings */}
           <svg
             viewBox="0 0 960 640"
             className="pointer-events-none absolute inset-0 h-full w-full"
             fill="none"
             aria-hidden="true"
           >
-            <ellipse
-              cx="480"
-              cy="320"
-              rx="255"
-              ry="205"
-              stroke="#1557C0"
-              strokeOpacity="0.18"
-              strokeWidth="1.5"
-              strokeDasharray="6 8"
-            />
-            <ellipse
-              cx="480"
-              cy="320"
-              rx="365"
-              ry="265"
-              stroke="#F97316"
-              strokeOpacity="0.2"
-              strokeWidth="1.5"
-              strokeDasharray="4 10"
-            />
-            <circle cx="480" cy="320" r="195" stroke="#1557C0" strokeOpacity="0.09" strokeWidth="20" />
+            <g className="animate-orbit-slow">
+              <circle
+                cx="480"
+                cy="320"
+                r="235"
+                stroke="#1557C0"
+                strokeOpacity="0.2"
+                strokeWidth="1.5"
+                strokeDasharray="6 10"
+              />
+            </g>
+            <g className="animate-orbit-reverse">
+              <circle
+                cx="480"
+                cy="320"
+                r="310"
+                stroke="#F97316"
+                strokeOpacity="0.22"
+                strokeWidth="1.5"
+                strokeDasharray="5 12"
+              />
+            </g>
+            <circle cx="480" cy="320" r="195" stroke="#1557C0" strokeOpacity="0.08" strokeWidth="20" />
             <circle cx="480" cy="320" r="150" stroke="#F97316" strokeOpacity="0.08" strokeWidth="2" />
           </svg>
 
@@ -253,7 +275,18 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
                 aria-label={`Book ${svc.label} on WhatsApp`}
                 className={`group absolute ${svc.desktopClass} z-10 flex w-[178px] cursor-pointer flex-col items-center text-center focus:outline-none`}
               >
-                <div className="relative">
+                <div
+                  className="animate-float-soft relative"
+                  style={{ animationDelay: `${idx * 0.45}s`, animationDuration: `${5 + (idx % 3) * 0.8}s` }}
+                >
+                  {isSelected && (
+                    <span
+                      className={`animate-wa-pulse pointer-events-none absolute -inset-1 rounded-full border-2 ${
+                        svc.ring === 'blue' ? 'border-[#1557C0]/50' : 'border-[#F97316]/50'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div
                     className={`h-[124px] w-[124px] overflow-hidden rounded-full border-[4px] ${ringColor} bg-white p-1 shadow-card transition-all duration-300 ${
                       isSelected
@@ -296,35 +329,40 @@ export const EcosystemBanner: React.FC<EcosystemBannerProps> = ({ onOpenBooking 
         </div>
 
         {/* Tablet & Mobile Orbital Circle Around Smaller Phone */}
-        <div className="mt-7 lg:hidden">
+        <div
+          className="mt-7 lg:hidden"
+          onTouchStart={() => setIsPaused(true)}
+        >
           <div className="relative mx-auto h-[396px] w-full max-w-[356px] sm:h-[510px] sm:max-w-[540px]">
-            {/* Concentric Orbit Rings behind mobile hub */}
+            {/* Concentric Rotating Orbit Rings behind mobile hub */}
             <svg
               viewBox="0 0 360 396"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
               aria-hidden="true"
             >
-              <ellipse
-                cx="180"
-                cy="198"
-                rx="136"
-                ry="152"
-                stroke="#1557C0"
-                strokeOpacity="0.22"
-                strokeWidth="1.5"
-                strokeDasharray="5 6"
-              />
-              <ellipse
-                cx="180"
-                cy="198"
-                rx="100"
-                ry="114"
-                stroke="#F97316"
-                strokeOpacity="0.22"
-                strokeWidth="1.25"
-                strokeDasharray="4 7"
-              />
+              <g className="animate-orbit-slow">
+                <circle
+                  cx="180"
+                  cy="198"
+                  r="146"
+                  stroke="#1557C0"
+                  strokeOpacity="0.22"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 7"
+                />
+              </g>
+              <g className="animate-orbit-reverse">
+                <circle
+                  cx="180"
+                  cy="198"
+                  r="112"
+                  stroke="#F97316"
+                  strokeOpacity="0.22"
+                  strokeWidth="1.25"
+                  strokeDasharray="4 8"
+                />
+              </g>
               <circle cx="180" cy="198" r="78" stroke="#1557C0" strokeOpacity="0.08" strokeWidth="14" />
             </svg>
 
@@ -460,20 +498,31 @@ const MiniPhoneCard: React.FC<MiniPhoneCardProps> = ({ activeService, onOpenBook
           Namaste! 🙏
         </p>
 
-        {/* Highlighted Active Service */}
-        <div className="mt-2 flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1557C0] sm:mt-2.5 sm:h-11 sm:w-11">
-          <ActiveIcon className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5" strokeWidth={2.2} />
-        </div>
-        <p className="mt-1.5 line-clamp-1 w-full text-[9.5px] font-extrabold text-[#0B1F44] sm:text-xs">
-          {activeService.shortLabel}
-        </p>
+        {/* Highlighted Active Service with smooth crossfade */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeService.id}
+            initial={{ opacity: 0, y: 6, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.92 }}
+            transition={{ duration: 0.22 }}
+            className="mt-2 flex flex-col items-center sm:mt-2.5"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-[#1557C0] sm:h-11 sm:w-11">
+              <ActiveIcon className="h-4.5 w-4.5 sm:h-5.5 sm:w-5.5" strokeWidth={2.2} />
+            </div>
+            <p className="mt-1.5 line-clamp-1 w-full text-[9.5px] font-extrabold text-[#0B1F44] sm:text-xs">
+              {activeService.shortLabel}
+            </p>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Compact Book Button */}
       <button
         type="button"
         onClick={() => onOpenBooking(activeService.bookingTitle)}
-        className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#F97316] px-2 py-1.5 text-[9.5px] font-extrabold text-white shadow-sm active:scale-95 sm:mt-2.5 sm:py-2 sm:text-[11px]"
+        className="btn-sheen mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-full bg-[#F97316] px-2 py-1.5 text-[9.5px] font-extrabold text-white shadow-sm active:scale-95 sm:mt-2.5 sm:py-2 sm:text-[11px]"
       >
         <WhatsAppIcon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
         <span>Book</span>
@@ -542,17 +591,27 @@ const PhoneHubCard: React.FC<PhoneHubCardProps> = ({
         })}
       </div>
 
-      {/* Active Service Preview */}
-      <div className="mt-3.5 rounded-2xl border border-slate-100 bg-[#F3F6FB] px-3 py-2.5 text-center">
-        <p className="text-xs font-extrabold text-[#0B1F44]">{activeService.label}</p>
-        <p className="mt-0.5 text-[11px] font-medium text-slate-600">{activeService.caption}</p>
+      {/* Active Service Preview with smooth animated transition */}
+      <div className="mt-3.5 min-h-[60px] overflow-hidden rounded-2xl border border-slate-100 bg-[#F3F6FB] px-3 py-2.5 text-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeService.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22 }}
+          >
+            <p className="text-xs font-extrabold text-[#0B1F44]">{activeService.label}</p>
+            <p className="mt-0.5 text-[11px] font-medium text-slate-600">{activeService.caption}</p>
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Real Action Button → Opens WhatsApp Booking */}
       <button
         type="button"
         onClick={() => onOpenBooking(activeService.bookingTitle)}
-        className="mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F97316] px-4 py-3 text-xs font-extrabold text-white shadow-warm hover:bg-[#EA580C] transition-all active:scale-[0.98]"
+        className="btn-sheen mt-3.5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F97316] px-4 py-3 text-xs font-extrabold text-white shadow-warm hover:bg-[#EA580C] transition-all active:scale-[0.98]"
       >
         <WhatsAppIcon className="h-4 w-4" />
         <span>Book {activeService.shortLabel}</span>

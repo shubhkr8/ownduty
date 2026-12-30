@@ -77,13 +77,21 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`cursor-pointer shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
+                  className={`relative cursor-pointer shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#0B1F44] text-white shadow-sm'
+                      ? 'border border-transparent text-white'
                       : 'border border-slate-200 bg-white text-slate-700 hover:border-[#1557C0]/40 hover:text-[#1557C0]'
                   }`}
                 >
-                  {cat.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="service-tab-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#0B1F44] shadow-sm"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="relative z-10">{cat.label}</span>
                 </button>
               );
             })}

@@ -118,10 +118,14 @@ export const WhoWeHelp: React.FC = () => {
                     id={`faq-panel-${idx}`}
                     role="region"
                     aria-labelledby={`faq-btn-${idx}`}
-                    hidden={!isOpen}
-                    className="border-t border-slate-100 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600"
+                    data-open={isOpen}
+                    className="accordion-panel"
                   >
-                    {faq.a}
+                    <div className="accordion-inner">
+                      <div className="border-t border-slate-100 px-5 pb-5 pt-3 text-sm leading-relaxed text-slate-600">
+                        {faq.a}
+                      </div>
+                    </div>
                   </div>
                 </div>
               );
